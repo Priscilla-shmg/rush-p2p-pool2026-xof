@@ -5,31 +5,31 @@ import {Test, console} from "forge-std/Test.sol";
 import {XOF} from "../src/ERC20.sol";
 
 contract ERC20test is Test {
-  XOF public xof;
-  address public alice;
+    XOF public xof;
+    address public alice;
 
-  function setUp() public {
-    xof  = new XOF();
-    alice = makeAddr("alice");
-  }
+    function setUp() public {
+        xof = new XOF();
+        alice = makeAddr("alice");
+    }
 
-  function test_mint() public {
-    vm.startPrank(msg.sender);
+    function test_mint() public {
+        vm.startPrank(msg.sender);
 
-    xof.mint(alice, 2567);
+        xof.mint(alice, 2567);
 
-    uint bal = xof.balanceOf(alice);
+        uint256 bal = xof.balanceOf(alice);
 
-    console.log("Balance Alice:", bal);
+        console.log("Balance Alice:", bal);
 
-    uint totalSupply = xof.totalSupply();
+        uint256 totalSupply = xof.totalSupply();
 
-    console.log("Balance TotalSupply:", totalSupply);
+        console.log("Balance TotalSupply:", totalSupply);
 
-    assertEq(bal, 2567);
-    assertEq(totalSupply, 2567);
+        assertEq(bal, 2567);
+        assertEq(totalSupply, 2567);
 
-    vm.stopPrank();
-  }
+        vm.stopPrank();
+    }
 }
 

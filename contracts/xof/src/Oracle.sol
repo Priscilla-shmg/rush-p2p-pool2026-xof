@@ -6,7 +6,6 @@ import "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
 import "@openzeppelin/contracts/access/Ownable.sol";
 
 contract SimplePriceOracle is ReentrancyGuard, Ownable {
-
     AggregatorV3Interface public immutable priceFeed;
     uint256 public constant MAX_STALENESS = 86400; // 1 heure
 
@@ -22,13 +21,7 @@ contract SimplePriceOracle is ReentrancyGuard, Ownable {
 
     /// @notice Récupère le prix brut depuis l'oracle Chainlink (ex: ETH/EUR)
     function getRawPrice() public view returns (int256) {
-        (
-            uint80 roundId,
-            int256 answer,
-            ,
-            uint256 updatedAt,
-            uint80 answeredInRound
-        ) = priceFeed.latestRoundData();
+        (uint80 roundId, int256 answer,, uint256 updatedAt, uint80 answeredInRound) = priceFeed.latestRoundData();
 
         require(answer > 0, "Invalid price");
         require(updatedAt > 0, "Round not complete");
