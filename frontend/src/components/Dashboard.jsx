@@ -60,7 +60,7 @@ export default function Dashboard({ wallet }) {
             address: ADDRESSES.xof,
             symbol: "sXOF",
             decimals: 18,
-            image: "https://raw.githubusercontent.com/PoC-Community/rush-p2p-pool2026-xof/frontend/docs/sxof-logo.png",
+            image: "https://raw.githubusercontent.com/PoC-Community/rush-p2p-pool2026-xof/main/docs/sxof-logo.png",
           },
         },
       });
@@ -77,7 +77,7 @@ export default function Dashboard({ wallet }) {
         <div className="pdiv" />
         <div className="pi">
           <span className="l">ETH / XOF</span>
-          <span className="v">{ethXof.toLocaleString("fr", { maximumFractionDigits: 0 })} XOF</span>
+          <span className="v">{ethXof.toLocaleString("en", { maximumFractionDigits: 0 })} XOF</span>
         </div>
         <div className="pdiv" />
         <div className="pi">
@@ -86,7 +86,7 @@ export default function Dashboard({ wallet }) {
         </div>
         <div className="pdiv" />
         <div className="pi">
-          <span className="l">Parité fixe</span>
+          <span className="l">Fixed parity</span>
           <span className="v">1 EUR = {XOF_EUR_RATE} XOF</span>
         </div>
         <div className="pdiv" />
@@ -102,11 +102,11 @@ export default function Dashboard({ wallet }) {
       <div className="dash-grid anim anim-2">
         <div className="dash-card">
           <div className="dash-label">
-            <span>Prix ETH/XOF — Live</span>
+            <span>ETH/XOF Price — Live</span>
             <span style={{ color: "var(--green)", fontSize: ".6rem" }}>● {priceHistory.length} pts</span>
           </div>
           <div className="dash-value">
-            {ethXof.toLocaleString("fr", { maximumFractionDigits: 0 })}
+            {ethXof.toLocaleString("en", { maximumFractionDigits: 0 })}
             <span style={{ fontSize: ".9rem", color: "var(--text-dim)", marginLeft: 6 }}>XOF</span>
           </div>
           <div className="dash-sub">= 1 ETH via Chainlink EUR/USD × {XOF_EUR_RATE}</div>
@@ -117,14 +117,14 @@ export default function Dashboard({ wallet }) {
 
         <div className="dash-card">
           <div className="dash-label">
-            <span>Total Supply sXOF — Live</span>
+            <span>sXOF Total Supply — Live</span>
             <span style={{ color: "#a78bfa", fontSize: ".6rem" }}>● {supplyHistory.length} pts</span>
           </div>
           <div className="dash-value">
-            {totalSupply.toLocaleString("fr", { maximumFractionDigits: 0 })}
+            {totalSupply.toLocaleString("en", { maximumFractionDigits: 0 })}
             <span style={{ fontSize: ".9rem", color: "var(--text-dim)", marginLeft: 6 }}>sXOF</span>
           </div>
-          <div className="dash-sub">Tokens en circulation sur Sepolia</div>
+          <div className="dash-sub">Tokens in circulation on Sepolia</div>
           <div className="dash-chart">
             <LiveChart data={supplyHistory} color="#a78bfa" unit="sXOF" height={200} />
           </div>
@@ -133,12 +133,12 @@ export default function Dashboard({ wallet }) {
 
       <div className="stats-row anim anim-3">
         <div className="stat-card">
-          <div className="stat-val">{myBalanceNum.toLocaleString("fr", { maximumFractionDigits: 0 })}</div>
-          <div className="stat-lbl">Ma balance sXOF</div>
+          <div className="stat-val">{myBalanceNum.toLocaleString("en", { maximumFractionDigits: 0 })}</div>
+          <div className="stat-lbl">My sXOF balance</div>
         </div>
         <div className="stat-card">
           <div className="stat-val">${myBalanceUsd.toFixed(2)}</div>
-          <div className="stat-lbl">Valeur USD</div>
+          <div className="stat-lbl">USD value</div>
         </div>
         <div className="stat-card">
           <div className="stat-val">{balances.eth}</div>
@@ -150,18 +150,18 @@ export default function Dashboard({ wallet }) {
         </div>
         <div className="stat-card">
           <div className="stat-val" style={{ fontSize: "1rem" }}>
-            {lastUpdate ? new Date(lastUpdate).toLocaleTimeString("fr") : "—"}
+            {lastUpdate ? new Date(lastUpdate).toLocaleTimeString("en") : "—"}
           </div>
-          <div className="stat-lbl">Dernier refresh</div>
+          <div className="stat-lbl">Last refresh</div>
         </div>
       </div>
 
       <div className="anim anim-4" style={{ display: "flex", alignItems: "center", gap: "1rem", fontSize: ".7rem", fontFamily: "var(--mono)", marginBottom: "1.5rem", flexWrap: "wrap" }}>
-        <a href={addrUrl(account)} target="_blank" rel="noopener noreferrer">Mon wallet ↗</a>
-        <a href={addrUrl(ADDRESSES.xof)} target="_blank" rel="noopener noreferrer">Contrat sXOF ↗</a>
+        <a href={addrUrl(account)} target="_blank" rel="noopener noreferrer">My wallet ↗</a>
+        <a href={addrUrl(ADDRESSES.xof)} target="_blank" rel="noopener noreferrer">sXOF contract ↗</a>
         <a href={addrUrl(ADDRESSES.oracle)} target="_blank" rel="noopener noreferrer">Oracle ↗</a>
         <button onClick={addToMetaMask} className="btn btn-secondary" style={{ fontSize: ".7rem", padding: ".3rem .7rem" }}>
-          🦊 Ajouter sXOF à MetaMask
+          🦊 Add sXOF to MetaMask
         </button>
       </div>
     </div>

@@ -13,13 +13,13 @@ export default function Navbar({ wallet }) {
         {isConnected && (
           <span className={`net-badge ${isCorrectNetwork ? "" : "wrong"}`}
             onClick={!isCorrectNetwork ? switchToSepolia : undefined}>
-            {isCorrectNetwork ? "● Sepolia" : "⚠ Mauvais réseau"}
+            {isCorrectNetwork ? "● Sepolia" : "⚠ Wrong network"}
           </span>
         )}
         {isConnected && <span className="eth-bal">{balances.eth} ETH</span>}
         {!isConnected ? (
           <button className="btn btn-primary" onClick={connect} disabled={loading || !hasMetaMask}>
-            {loading ? <><span className="spinner" /> Connexion</> : !hasMetaMask ? "Installer MetaMask" : "🦊 Connecter"}
+            {loading ? <><span className="spinner" /> Connecting</> : !hasMetaMask ? "Install MetaMask" : "🦊 Connect"}
           </button>
         ) : (
           <div style={{ display: "flex", alignItems: "center", gap: 6 }}>

@@ -173,7 +173,7 @@ export default function Landing() {
         </div>
 
         <div style={{ display: "flex", alignItems: "center", gap: 32, fontSize: 14, color: "rgba(255,255,255,0.6)" }} className="nav-links-desktop">
-          {["Architecture", "Avantages", "Comparaison", "FAQ"].map(i => (
+          {["Architecture", "Advantages", "Comparison", "FAQ"].map(i => (
             <a key={i} href={`#${i.toLowerCase()}`} style={{ color: "inherit", textDecoration: "none", transition: "color 0.3s" }}
               onMouseEnter={e => e.target.style.color = "white"} onMouseLeave={e => e.target.style.color = "rgba(255,255,255,0.6)"}>{i}</a>
           ))}
@@ -184,7 +184,7 @@ export default function Landing() {
             padding: "10px 20px", borderRadius: 100, fontSize: 14, fontWeight: 600, textDecoration: "none",
             background: "linear-gradient(135deg,#00c882,#00a86b)", color: "#050a08",
             boxShadow: "0 0 20px rgba(0,200,130,0.3)", transition: "all 0.3s",
-          }}>Lancer l'App</a>
+          }}>Launch App</a>
         </div>
       </nav>
 
@@ -208,25 +208,25 @@ export default function Landing() {
         <div style={{ position: "relative", zIndex: 2 }}>
           <div style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "8px 16px", borderRadius: 100, marginBottom: 32, background: "rgba(0,200,130,0.08)", border: "1px solid rgba(0,200,130,0.2)", animation: mounted ? "heroBadge 0.8s cubic-bezier(0.16,1,0.3,1) 0.2s both" : "none" }}>
             <span style={{ width: 8, height: 8, borderRadius: "50%", background: green, animation: "pulse-glow 2s ease-in-out infinite" }} />
-            <span style={{ fontSize: 14, color: "rgba(255,255,255,0.7)", fontFamily: mono }}>Stablecoin • Franc CFA • On-Chain</span>
+            <span style={{ fontSize: 14, color: "rgba(255,255,255,0.7)", fontFamily: mono }}>Stablecoin • CFA Franc • On-Chain</span>
           </div>
 
           <h1 style={{ fontFamily: serif, fontSize: "clamp(3rem,8vw,7rem)", lineHeight: 1, fontWeight: 400, letterSpacing: "-0.02em", animation: anim(0.4) }}>
-            Le Franc CFA,<br /><span className="shimmer-text" style={{ fontStyle: "italic" }}>sur la blockchain.</span>
+            The CFA Franc,<br /><span className="shimmer-text" style={{ fontStyle: "italic" }}>on the blockchain.</span>
           </h1>
 
           <p style={{ maxWidth: 640, margin: "24px auto 0", fontSize: "clamp(1rem,2.5vw,1.25rem)", color: dim, lineHeight: 1.7, animation: anim(0.6) }}>
-            sXOF est un stablecoin indexé sur le franc CFA, exploitant la parité fixe EUR/XOF. Simple, sûr, sans mécanisme fragile.
+            sXOF is a stablecoin pegged to the CFA franc, leveraging the fixed EUR/XOF parity. Simple, secure, no fragile mechanism.
           </p>
 
           <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "center", gap: 16, marginTop: 40, animation: anim(0.8) }}>
-            <a href="#architecture" style={{ padding: "14px 32px", borderRadius: 100, fontSize: 16, fontWeight: 600, background: "linear-gradient(135deg,#00c882,#00a86b)", color: "#050a08", textDecoration: "none" }}>Découvrir le protocole</a>
-            <a href="#avantages" style={{ padding: "14px 32px", borderRadius: 100, fontSize: 16, fontWeight: 500, border: "1px solid rgba(255,255,255,0.15)", color: "rgba(255,255,255,0.8)", textDecoration: "none" }}>Pourquoi sXOF ?</a>
+            <a href="#architecture" style={{ padding: "14px 32px", borderRadius: 100, fontSize: 16, fontWeight: 600, background: "linear-gradient(135deg,#00c882,#00a86b)", color: "#050a08", textDecoration: "none" }}>Explore the Protocol</a>
+            <a href="#avantages" style={{ padding: "14px 32px", borderRadius: 100, fontSize: 16, fontWeight: 500, border: "1px solid rgba(255,255,255,0.15)", color: "rgba(255,255,255,0.8)", textDecoration: "none" }}>Why sXOF?</a>
           </div>
 
           <div style={{ marginTop: 48, display: "inline-flex", alignItems: "center", gap: 24, padding: "12px 24px", borderRadius: 12, background: "rgba(255,255,255,0.03)", border: `1px solid ${border}`, animation: anim(1) }}>
             <div style={{ textAlign: "center" }}>
-              <div style={{ fontSize: 11, marginBottom: 4, color: dimmer, fontFamily: mono }}>PARITÉ FIXE</div>
+              <div style={{ fontSize: 11, marginBottom: 4, color: dimmer, fontFamily: mono }}>FIXED PARITY</div>
               <div style={{ fontSize: 18, fontWeight: 700, color: green, fontFamily: mono }}>1 EUR = 655.957 XOF</div>
             </div>
             <div style={{ width: 1, height: 32, background: "rgba(255,255,255,0.1)" }} />
@@ -249,9 +249,9 @@ export default function Landing() {
           {[0, 1].map(k => (
             <div key={k} style={{ display: "flex", alignItems: "center", gap: 48, padding: "0 24px" }}>
               {[
-                ["Collatéralisation", "100%"], ["Parité EUR/XOF", "655.957"], ["Oracle", "Chainlink"],
-                ["Volatilité XOF/EUR", "~0%"], ["Type", "Stablecoin"], ["Réseau", "L2 Compatible"],
-                ["Sécurité", "Audit-Ready"], ["Standard", "ERC-20"],
+                ["Collateralization", "100%"], ["EUR/XOF Parity", "655.957"], ["Oracle", "Chainlink"],
+                ["XOF/EUR Volatility", "~0%"], ["Type", "Stablecoin"], ["Network", "L2 Compatible"],
+                ["Security", "Audit-Ready"], ["Standard", "ERC-20"],
               ].map(([l, v], i) => (
                 <div key={i} style={{ display: "flex", alignItems: "center", gap: 12, whiteSpace: "nowrap" }}>
                   <span style={{ fontSize: 14, color: "rgba(255,255,255,0.3)", fontFamily: mono }}>{l}</span>
@@ -266,13 +266,13 @@ export default function Landing() {
 
       {/* ─── WHY sXOF ─── */}
       <section id="architecture" style={{ padding: "96px 24px", maxWidth: 1152, margin: "0 auto" }}>
-        <Anim>{sectionTitle("Pourquoi sXOF", "Le franc CFA n'existe pas", "on-chain. Jusqu'ici.")}</Anim>
+        <Anim>{sectionTitle("Why sXOF", "The CFA franc doesn't exist", "on-chain. Until now.")}</Anim>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px,1fr))", gap: 24 }}>
           {[
-            ["🌍", "Aucun stablecoin XOF", "Les utilisateurs africains sont forcés d'utiliser USDT/USDC — avec conversion mentale permanente USD ↔ CFA, friction énorme, et zéro repère local."],
-            ["⚓", "Parité fixe = stabilité", "Le CFA est arrimé à l'euro avec un taux fixe officiel. Volatilité quasi nulle. C'est la monnaie idéale pour un stablecoin."],
-            ["🔗", "Pas d'oracle fragile", "sXOF utilise l'oracle EUR/USD Chainlink (battle-tested) + le taux fixe XOF/EUR. Moins de risques, plus de confiance."],
-            ["💰", "Cas d'usage immédiats", "Paiements on-chain en CFA, pricing e-commerce africain, comptabilité crypto locale, remittances sans passer par l'USD."],
+            ["🌍", "No XOF stablecoin", "African users are forced to use USDT/USDC — with constant mental conversion USD ↔ CFA, massive friction, and zero local reference."],
+            ["⚓", "Fixed parity = stability", "The CFA is pegged to the euro at an official fixed rate. Near-zero volatility. The ideal currency for a stablecoin."],
+            ["🔗", "No fragile oracle", "sXOF uses the Chainlink EUR/USD oracle (battle-tested) + the fixed XOF/EUR rate. Less risk, more trust."],
+            ["💰", "Immediate use cases", "On-chain payments in CFA, African e-commerce pricing, local crypto accounting, remittances without going through USD."],
           ].map(([icon, title, desc], i) => (
             <GlowCard key={i} delay={i * 0.15} className="" style={{}}>
               <div style={{ padding: "32px 40px" }}>
@@ -289,10 +289,10 @@ export default function Landing() {
             <div style={{ padding: "40px 56px", textAlign: "center" }}>
               <div style={{ fontSize: 40, marginBottom: 16 }}>🧠</div>
               <h3 style={{ fontSize: "clamp(1.5rem,3vw,2rem)", fontWeight: 700, marginBottom: 16, fontFamily: serif }}>
-                Les gens pensent en CFA, <span style={{ color: green, fontStyle: "italic" }}>pas en USD.</span>
+                People think in CFA, <span style={{ color: green, fontStyle: "italic" }}>not in USD.</span>
               </h3>
               <p style={{ maxWidth: 560, margin: "0 auto", color: dim, fontSize: 16, lineHeight: 1.7 }}>
-                sXOF = montant compréhensible. Moins d'erreurs, moins de stress. L'UX l'emporte sur la techno.
+                sXOF = understandable amounts. Fewer errors, less stress. UX wins over tech.
               </p>
             </div>
           </GlowCard>
@@ -302,13 +302,13 @@ export default function Landing() {
       {/* ─── ARCHITECTURE STEPS ─── */}
       <section style={{ padding: "96px 24px", background: "rgba(0,200,130,0.02)" }}>
         <div style={{ maxWidth: 960, margin: "0 auto" }}>
-          <Anim>{sectionTitle("Architecture", "Simple par design,", "robuste par nature.")}</Anim>
+          <Anim>{sectionTitle("Architecture", "Simple by design,", "robust by nature.")}</Anim>
           <div style={{ position: "relative" }}>
             <div className="step-line" style={{ position: "absolute", left: 24, top: 0, bottom: 0, width: 1 }} />
             {[
-              ["01", "Calcul du taux via Oracle", "Le smart contract interroge l'oracle Chainlink EUR/USD, puis applique le taux fixe 1 EUR = 655.957 XOF.", "⚙️"],
-              ["02", "Mint de sXOF", "Le contrat mint la quantité exacte de sXOF correspondant au collatéral déposé. Token ERC-20 standard.", "🪙"],
-              ["03", "Utilisation on-chain", "Paiements, transferts, comptabilité, DeFi, remittances — le sXOF circule comme n'importe quel token ERC-20.", "🚀"],
+              ["01", "Rate computation via Oracle", "The smart contract queries the Chainlink EUR/USD oracle, then applies the fixed rate 1 EUR = 655.957 XOF.", "⚙️"],
+              ["02", "sXOF Minting", "The contract mints the exact amount of sXOF corresponding to the deposited collateral. Standard ERC-20 token.", "🪙"],
+              ["03", "On-chain usage", "Payments, transfers, accounting, DeFi, remittances — sXOF circulates like any ERC-20 token.", "🚀"],
             ].map(([step, title, desc, icon], i) => (
               <Anim key={i} delay={i * 0.2}>
                 <div style={{ display: "flex", alignItems: "flex-start", gap: 24, marginBottom: 64, position: "relative", paddingLeft: 56 }}>
@@ -318,7 +318,7 @@ export default function Landing() {
                   <GlowCard className="">
                     <div style={{ padding: 32 }}>
                       <div style={{ fontSize: 30, marginBottom: 12 }}>{icon}</div>
-                      <div style={{ fontSize: 12, fontWeight: 700, marginBottom: 8, color: green, fontFamily: mono }}>ÉTAPE {step}</div>
+                      <div style={{ fontSize: 12, fontWeight: 700, marginBottom: 8, color: green, fontFamily: mono }}>STEP {step}</div>
                       <h3 style={{ fontSize: 20, fontWeight: 700, marginBottom: 12 }}>{title}</h3>
                       <p style={{ color: dim, fontSize: 14, lineHeight: 1.7 }}>{desc}</p>
                     </div>
@@ -332,15 +332,15 @@ export default function Landing() {
 
       {/* ─── AVANTAGES ─── */}
       <section id="avantages" style={{ padding: "96px 24px", maxWidth: 1152, margin: "0 auto" }}>
-        <Anim>{sectionTitle("Points Forts", "Ce qui rend sXOF", "différent.")}</Anim>
+        <Anim>{sectionTitle("Strengths", "What makes sXOF", "different.")}</Anim>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px,1fr))", gap: 20 }}>
           {[
-            ["✦", "Simplicité", "1 token, 1 taux fixe, 1 oracle robuste. Pas de mécanisme inutile."],
-            ["🛡️", "Sécurité", "100% collatéralisé, pas d'algorithmique, pas de leverage. Oracle battle-tested."],
-            ["⚡", "Scalabilité", "Compatible L2. Intégrable dans la DeFi existante. Peut évoluer vers fiat-backed."],
-            ["⚖️", "Légalement défendable", "Token indexé, pas une monnaie officielle. Plus simple pour un MVP."],
-            ["🔍", "Audit-Friendly", "Architecture simple = surface d'attaque minimale."],
-            ["🌐", "Universel", "Paiements, DeFi, comptabilité, remittances — utile dès le premier utilisateur."],
+            ["✦", "Simplicity", "1 token, 1 fixed rate, 1 robust oracle. No unnecessary mechanism."],
+            ["🛡️", "Security", "100% collateralized, no algorithmic mechanism, no leverage. Battle-tested oracle."],
+            ["⚡", "Scalability", "L2 compatible. Integrates with existing DeFi. Can evolve to fiat-backed."],
+            ["⚖️", "Legally defensible", "Indexed token, not an official currency. Simpler for an MVP."],
+            ["🔍", "Audit-Friendly", "Simple architecture = minimal attack surface."],
+            ["🌐", "Universal", "Payments, DeFi, accounting, remittances — useful from the first user."],
           ].map(([icon, title, desc], i) => (
             <GlowCard key={i} delay={i * 0.1} className="glow-border">
               <div style={{ padding: 28 }}>
@@ -358,9 +358,9 @@ export default function Landing() {
         <div style={{ maxWidth: 960, margin: "0 auto" }}>
           <Anim>
             <div style={{ textAlign: "center", marginBottom: 64 }}>
-              {badge("Comparaison")}
+              {badge("Comparison")}
               <h2 style={{ fontFamily: serif, fontSize: "clamp(2rem,5vw,3.5rem)", lineHeight: 1.15, marginTop: 24 }}>
-                Pourquoi pas juste <span style={{ color: "rgba(255,255,255,0.3)", fontStyle: "italic", textDecoration: "line-through" }}>USDC</span>
+                Why not just <span style={{ color: "rgba(255,255,255,0.3)", fontStyle: "italic", textDecoration: "line-through" }}>USDC</span>
                 <span style={{ color: green, fontStyle: "italic" }}> sXOF ?</span>
               </h2>
             </div>
@@ -368,8 +368,8 @@ export default function Landing() {
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px,1fr))", gap: 24 }}>
             <Anim delay={0.1}>
               <div style={{ borderRadius: 16, padding: 32, height: "100%", background: "rgba(255,60,60,0.03)", border: "1px solid rgba(255,60,60,0.1)" }}>
-                <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 24, color: "rgba(255,60,60,0.6)", fontFamily: mono }}>Avec USDC / USDT</div>
-                {["Conversion mentale permanente USD ↔ CFA", "Prix locaux non compréhensibles", "Friction énorme pour les utilisateurs", "Erreurs de montants fréquentes", "Déconnecté de l'économie locale"].map((t, i) => (
+                <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 24, color: "rgba(255,60,60,0.6)", fontFamily: mono }}>With USDC / USDT</div>
+                {["Constant mental conversion USD ↔ CFA", "Local prices not understandable", "Massive friction for users", "Frequent amount errors", "Disconnected from local economy"].map((t, i) => (
                   <div key={i} style={{ display: "flex", alignItems: "flex-start", gap: 12, marginBottom: 16 }}>
                     <span style={{ marginTop: 4, fontSize: 14, color: "rgba(255,60,60,0.5)" }}>✕</span>
                     <span style={{ color: dim, fontSize: 14 }}>{t}</span>
@@ -379,8 +379,8 @@ export default function Landing() {
             </Anim>
             <Anim delay={0.2}>
               <div className="glow-border" style={{ borderRadius: 16, padding: 32, height: "100%", background: "rgba(0,200,130,0.03)", border: "1px solid rgba(0,200,130,0.15)" }}>
-                <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 24, color: green, fontFamily: mono }}>Avec sXOF</div>
-                {["Montants directement en CFA — compréhensibles", "Pricing local natif pour le e-commerce", "UX adaptée aux utilisateurs africains", "Comptabilité crypto en monnaie locale", "Pont direct crypto ↔ économie réelle"].map((t, i) => (
+                <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 24, color: green, fontFamily: mono }}>With sXOF</div>
+                {["Amounts directly in CFA — understandable", "Native local pricing for e-commerce", "UX tailored for African users", "Crypto accounting in local currency", "Direct bridge crypto ↔ real economy"].map((t, i) => (
                   <div key={i} style={{ display: "flex", alignItems: "flex-start", gap: 12, marginBottom: 16 }}>
                     <span style={{ marginTop: 4, fontSize: 14, color: green }}>✓</span>
                     <span style={{ color: "rgba(255,255,255,0.7)", fontSize: 14 }}>{t}</span>
@@ -394,13 +394,13 @@ export default function Landing() {
 
       {/* ─── VISION ─── */}
       <section style={{ padding: "96px 24px", maxWidth: 960, margin: "0 auto", textAlign: "center" }}>
-        <Anim>{sectionTitle("Vision", "Vers un écosystème", "CFA on-chain.")}</Anim>
+        <Anim>{sectionTitle("Vision", "Towards a", "CFA on-chain ecosystem.")}</Anim>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px,1fr))", gap: 20 }}>
           {[
-            ["📱", "Wallets CFA", "Portefeuilles natifs en franc CFA"],
-            ["🛒", "Paiements marchands", "Accepter le CFA crypto en boutique"],
-            ["🔌", "Intégration fintech", "Connecter mobile money et crypto"],
-            ["🌉", "Pont crypto ↔ réel", "Relier blockchain et économie locale"],
+            ["📱", "CFA Wallets", "Native CFA franc wallets"],
+            ["🛒", "Merchant payments", "Accept crypto CFA in stores"],
+            ["🔌", "Fintech integration", "Connect mobile money and crypto"],
+            ["🌉", "Crypto ↔ real bridge", "Connect blockchain and local economy"],
           ].map(([icon, label, desc], i) => (
             <GlowCard key={i} delay={i * 0.1} className="glow-border">
               <div style={{ padding: 24, textAlign: "center" }}>
@@ -415,13 +415,13 @@ export default function Landing() {
 
       {/* ─── FAQ ─── */}
       <section id="faq" style={{ padding: "96px 24px", maxWidth: 720, margin: "0 auto" }}>
-        <Anim>{sectionTitle("FAQ", "Questions fréquentes", "")}</Anim>
+        <Anim>{sectionTitle("FAQ", "Frequently asked", "questions.")}</Anim>
         {[
-          ["Comment le prix du sXOF est-il maintenu ?", "sXOF utilise le taux de change fixe officiel 1 EUR = 655.957 XOF combiné à l'oracle Chainlink EUR/USD. Ce mécanisme garantit un prix stable sans oracle propriétaire fragile."],
-          ["Le sXOF est-il 100% collatéralisé ?", "Oui. Chaque sXOF en circulation est adossé à 100% de collatéral en stablecoins (USDC, DAI). Pas d'algorithme, pas de leverage."],
-          ["Sur quelles blockchains fonctionne sXOF ?", "sXOF est un token ERC-20 compatible avec toute L2 Ethereum (Arbitrum, Optimism, Base...). Il peut s'intégrer dans n'importe quel protocole DeFi."],
-          ["Est-ce légal ?", "sXOF est un token indexé / unité de compte — pas une monnaie officielle ni une promesse bancaire. Architecture plus simple à défendre légalement pour un MVP."],
-          ["Pourquoi ne pas simplement utiliser USDC ?", "Parce que le CFA n'est pas l'USD. Les utilisateurs africains pensent en CFA. sXOF élimine la friction de conversion mentale et offre une UX locale native."],
+          ["How is the sXOF price maintained?", "sXOF uses the official fixed exchange rate 1 EUR = 655.957 XOF combined with the Chainlink EUR/USD oracle. This mechanism guarantees a stable price without a fragile proprietary oracle."],
+          ["Is sXOF 100% collateralized?", "Yes. Every sXOF in circulation is backed by 100% stablecoin collateral (USDC, DAI). No algorithm, no leverage."],
+          ["Which blockchains does sXOF work on?", "sXOF is an ERC-20 token compatible with any Ethereum L2 (Arbitrum, Optimism, Base...). It can integrate with any DeFi protocol."],
+          ["Is it legal?", "sXOF is an indexed token / unit of account — not an official currency or banking promise. Simpler architecture to defend legally for an MVP."],
+          ["Why not just use USDC?", "Because the CFA is not the USD. African users think in CFA. sXOF eliminates mental conversion friction and offers a native local UX."],
         ].map(([q, a], i) => (
           <FAQItem key={i} q={q} a={a} delay={i * 0.1} />
         ))}
@@ -433,10 +433,10 @@ export default function Landing() {
         <Anim>
           <div style={{ position: "relative", zIndex: 1 }}>
             <h2 style={{ fontFamily: serif, fontSize: "clamp(2rem,5vw,3.5rem)", lineHeight: 1.15, marginBottom: 24 }}>
-              Le franc CFA mérite<br /><span className="shimmer-text" style={{ fontStyle: "italic" }}>sa place on-chain.</span>
+              The CFA franc deserves<br /><span className="shimmer-text" style={{ fontStyle: "italic" }}>its place on-chain.</span>
             </h2>
             <p style={{ maxWidth: 480, margin: "0 auto 40px", color: dim, lineHeight: 1.7 }}>
-              sXOF apporte le franc CFA sur la blockchain de manière simple, sûre et compréhensible, sans inventer de mécanisme fragile.
+              sXOF brings the CFA franc to the blockchain in a simple, secure and understandable way, without inventing fragile mechanisms.
             </p>
             <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 16 }}>
               <a href="/docs/sXOF_Whitepaper.pdf" target="_blank" rel="noopener noreferrer" style={{
@@ -450,7 +450,7 @@ export default function Landing() {
               <a href="/app" style={{
                 padding: "14px 32px", borderRadius: 100, fontSize: 16, fontWeight: 600, textDecoration: "none",
                 background: "rgba(255,255,255,0.05)", color: "white", border: "1px solid rgba(0,200,130,0.3)",
-              }}>🦊 Lancer l'App</a>
+              }}>🦊 Launch App</a>
             </div>
           </div>
         </Anim>

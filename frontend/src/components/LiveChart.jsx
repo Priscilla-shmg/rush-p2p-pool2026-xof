@@ -9,10 +9,9 @@ import React, { useRef, useEffect, useState } from "react";
  */
 export default function LiveChart({ data = [], color = "#00c882", unit = "", height = 180 }) {
   const canvasRef = useRef(null);
-  const [hover, setHover] = useState(null); // { x, y, value, time }
+  const [hover, setHover] = useState(null);
   const [dims, setDims] = useState({ w: 0, h: 0 });
 
-  // Resize observer
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -23,7 +22,6 @@ export default function LiveChart({ data = [], color = "#00c882", unit = "", hei
     return () => ro.disconnect();
   }, []);
 
-  // Draw
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas || data.length < 2) return;
@@ -47,10 +45,8 @@ export default function LiveChart({ data = [], color = "#00c882", unit = "", hei
     const toX = (i) => PAD_L + (i / (data.length - 1)) * cw;
     const toY = (v) => PAD_T + ((max - v) / range) * ch;
 
-    // Clear
     ctx.clearRect(0, 0, w, h);
 
-    // Horizontal grid
     ctx.strokeStyle = "rgba(255,255,255,0.03)";
     ctx.lineWidth = 0.5;
     ctx.fillStyle = "rgba(255,255,255,0.18)";
@@ -60,14 +56,12 @@ export default function LiveChart({ data = [], color = "#00c882", unit = "", hei
       const y = PAD_T + (ch * i / 4);
       ctx.beginPath(); ctx.moveTo(PAD_L, y); ctx.lineTo(w - PAD_R, y); ctx.stroke();
       const val = max - (range * i / 4);
-      if (val >= 1000) ctx.fillText(Math.round(val).toLocaleString("fr"), PAD_L - 6, y + 3);
+      if (val >= 1000) ctx.fillText(Math.round(val).toLocaleString("en"), PAD_L - 6, y + 3);
       else ctx.fillText(val.toFixed(4), PAD_L - 6, y + 3);
     }
 
-    // Points
     const points = data.map((d, i) => ({ x: toX(i), y: toY(d.value) }));
 
-    // Gradient fill under curve
     const grad = ctx.createLinearGradient(0, PAD_T, 0, h);
     grad.addColorStop(0, color + "25");
     grad.addColorStop(0.7, color + "08");
@@ -86,7 +80,6 @@ export default function LiveChart({ data = [], color = "#00c882", unit = "", hei
     ctx.fillStyle = grad;
     ctx.fill();
 
-    // Line
     ctx.beginPath();
     ctx.moveTo(points[0].x, points[0].y);
     for (let i = 1; i < points.length; i++) {
@@ -101,7 +94,6 @@ export default function LiveChart({ data = [], color = "#00c882", unit = "", hei
     ctx.stroke();
     ctx.shadowBlur = 0;
 
-    // Glow dot on last point
     const last = points[points.length - 1];
     ctx.beginPath(); ctx.arc(last.x, last.y, 5, 0, Math.PI * 2);
     ctx.fillStyle = color; ctx.fill();
@@ -110,17 +102,15 @@ export default function LiveChart({ data = [], color = "#00c882", unit = "", hei
     ctx.beginPath(); ctx.arc(last.x, last.y, 16, 0, Math.PI * 2);
     ctx.fillStyle = color + "0a"; ctx.fill();
 
-    // Time labels
     ctx.fillStyle = "rgba(255,255,255,0.15)";
     ctx.font = "8px monospace";
     ctx.textAlign = "center";
     const step = Math.max(1, Math.floor(data.length / 6));
     for (let i = 0; i < data.length; i += step) {
       const t = new Date(data[i].time);
-      ctx.fillText(t.toLocaleTimeString("fr", { hour: "2-digit", minute: "2-digit", second: "2-digit" }), points[i].x, h - 4);
+      ctx.fillText(t.toLocaleTimeString("en", { hour: "2-digit", minute: "2-digit", second: "2-digit" }), points[i].x, h - 4);
     }
 
-    // Hover line
     if (hover) {
       ctx.strokeStyle = "rgba(255,255,255,0.1)";
       ctx.lineWidth = 1;
@@ -128,7 +118,6 @@ export default function LiveChart({ data = [], color = "#00c882", unit = "", hei
       ctx.beginPath(); ctx.moveTo(hover.x, PAD_T); ctx.lineTo(hover.x, h - PAD_B); ctx.stroke();
       ctx.setLineDash([]);
 
-      // Tooltip dot
       ctx.beginPath(); ctx.arc(hover.x, hover.y, 5, 0, Math.PI * 2);
       ctx.fillStyle = "#fff"; ctx.fill();
       ctx.beginPath(); ctx.arc(hover.x, hover.y, 3, 0, Math.PI * 2);
@@ -166,7 +155,6 @@ export default function LiveChart({ data = [], color = "#00c882", unit = "", hei
         onMouseMove={handleMove}
         onMouseLeave={() => setHover(null)}
       />
-      {/* Tooltip overlay */}
       {hover && (
         <div style={{
           position: "absolute",
@@ -182,12 +170,12 @@ export default function LiveChart({ data = [], color = "#00c882", unit = "", hei
         }}>
           <div style={{ color, fontWeight: 700, marginBottom: 2 }}>
             {hover.value >= 1000
-              ? Math.round(hover.value).toLocaleString("fr")
+              ? Math.round(hover.value).toLocaleString("en")
               : hover.value.toFixed(6)
             } {unit}
           </div>
           <div style={{ color: "rgba(255,255,255,0.4)", fontSize: "0.6rem" }}>
-            {new Date(hover.time).toLocaleTimeString("fr")}
+            {new Date(hover.time).toLocaleTimeString("en")}
           </div>
         </div>
       )}
@@ -196,7 +184,7 @@ export default function LiveChart({ data = [], color = "#00c882", unit = "", hei
           position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center",
           color: "var(--text-dim)", fontSize: ".82rem", gap: 8,
         }}>
-          <span className="spinner" /> Collecte des données...
+          <span className="spinner" /> Collecting data...
         </div>
       )}
     </div>
