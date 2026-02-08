@@ -464,7 +464,7 @@ export default function Landing() {
             <span style={{ fontWeight: 700 }}>sXOF</span>
           </div>
           <div style={{ display: "flex", gap: 24, fontSize: 14, color: dimmer }}>
-            <a href="/docs/sXOF_Whitepaper.pdf" style={{ color: "inherit", textDecoration: "none" }}>Whitepaper</a>
+            <a href="../docs/sXOF_Whitepaper.pdf" style={{ color: "inherit", textDecoration: "none" }}>Whitepaper</a>
             <a href="https://github.com/PoC-Community/rush-p2p-pool2026-xof" style={{ color: "inherit", textDecoration: "none" }}>GitHub</a>
             <a href="/app" style={{ color: "inherit", textDecoration: "none" }}>App</a>
           </div>
