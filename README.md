@@ -40,7 +40,7 @@ Chainlink ETH/EUR oracle · Hardcoded XOF/EUR fixed rate · Solady ERC-20 · No 
 ### [@Keuchnotkush](https://github.com/Keuchnotkush) — Smart Contract Dev
 Smart contract development in Solidity — XOF Token (Solady ERC-20) and Oracle (Chainlink integration). On-chain architecture, mint/burn logic, price computation via oracle normalized to 18 decimals.
 
-### [@pmusic](https://github.com/pMusic) — Smart Contract Dev
+### [@Priscilla-shmg](https://github.com/Priscilla-shmg) — Smart Contract Dev
 Smart contract development and testing. Solidity implementation, Foundry test suite, contract optimization and deployment support.
 
 ### [@0x11semprez](https://github.com/0x11semprez) — Smart Contract Security · DevOps · Head of Security
