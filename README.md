@@ -187,6 +187,6 @@ rush-p2p-pool2026-xof/
 
 Pegged stablecoin · 100% transparent · Zero fragile mechanism
 
-*Built by [@Keuchnotkush](https://github.com/Keuchnotkush) · [@pMusic](https://github.com/pMusic) · [@0x11semprez](https://github.com/0x11semprez) — © 2025 MIT License*
+*Built by [@Keuchnotkush](https://github.com/Keuchnotkush) · [@Priscilla-shmg](https://github.com/Priscilla-shmg) · [@0x11semprez](https://github.com/0x11semprez) — © 2025 MIT License*
 
 </div>
